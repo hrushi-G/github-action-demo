@@ -1,0 +1,41 @@
+
+name: My First GitHub Actions Workflow
+
+# When should workflow execute?
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+# Jobs to execute
+jobs:
+  first-job:
+    name: First CI Job
+
+    # GitHub-hosted runner
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Download repository code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Step 2: Display message
+      - name: Welcome message
+        run: echo "Hello! GitHub Actions is working."
+
+      # Step 3: Check Linux version
+      - name: Check OS
+        run: uname -a
+
+      # Step 4: Check current directory
+      - name: Check directory
+        run: pwd
+
+      # Step 5: List repository files
+      - name: List files
+        run: ls -la
